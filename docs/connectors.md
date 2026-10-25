@@ -162,6 +162,7 @@ A global metric `scraparr_services_up` (labels: `alias`, `scraparr_services`) is
 | `lidarr_queue_count` | alias | all |
 | `lidarr_queue_error` | alias | all |
 | `lidarr_queue_warning` | alias | all |
+| `lidarr_unmapped_files` | alias | all |
 | `lidarr_artists` / `_total` | alias, path | all |
 | `lidarr_disk_size` / `_total` | alias, path | all |
 | `lidarr_free_disk_size` | alias, path | all |

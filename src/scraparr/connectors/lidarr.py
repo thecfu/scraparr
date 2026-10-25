@@ -192,6 +192,8 @@ class Module(ConnectorModule):
         lidarr_metrics.QUEUE_ERROR.labels(self.alias).set(data["queue"]["errors"])
         lidarr_metrics.QUEUE_WARNING.labels(self.alias).set(data["queue"]["warnings"])
 
+        lidarr_metrics.UNMAPPED_FILES.labels(self.alias).set(len(data["unmapped"]))
+
         start_time = parse(data["status"]["startTime"]).timestamp()
         build_time = parse(data["status"]["buildTime"]).timestamp()
         lidarr_metrics.START_TIME.labels(self.alias).set(start_time)
@@ -204,7 +206,8 @@ class Module(ConnectorModule):
         system = {
             "root_folder": self.get_root_folder(),
             "queue": self.get("/queue/status"),
-            "status": self.get("/system/status")
+            "status": self.get("/system/status"),
+            "unmapped": self.get("/trackfile?unmapped=true")
         }
 
         if data == {} or system["status"] == {}:
