@@ -21,6 +21,8 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 FROM python:3.14-alpine
 
+RUN apk add --no-cache --upgrade ca-certificates ca-certificates-bundle
+
 COPY --from=builder /app /app
 
 ENV PATH="/app/.venv/bin:$PATH"
