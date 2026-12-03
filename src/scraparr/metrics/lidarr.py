@@ -24,6 +24,7 @@ TOTAL_DISK_SIZE = Gauge('lidarr_disk_size', 'Total disk size of artists in Lidar
 TOTAL_DISK_SIZE_T = Gauge('lidarr_disk_size_total', 'Total disk size of artists in Lidarr', ['alias'] )
 FREE_DISK_SIZE = Gauge('lidarr_free_disk_size', 'Free disk size in Lidarr', ['alias', 'path'])
 AVAILABLE_DISK_SIZE = Gauge('lidarr_available_disk_size', 'Available disk size in Lidarr', ['alias', 'path'])
+UNMAPPED_FILES = Gauge('lidarr_unmapped_files', 'Unmapped files in Lidarr', ['alias'])
 
 MONITORED_ARTIST = Gauge('lidarr_monitored_artists', 'Number of monitored artists in Lidarr', ['alias', 'path'])
 MONITORED_ARTIST_T = Gauge('lidarr_monitored_artists_total', 'Number of monitored artists in Lidarr', ['alias'] )
