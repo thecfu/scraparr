@@ -36,14 +36,37 @@ class Module(ConnectorModule):
             UP.labels(self.alias, 'lidarr').set(0)
         else:
             for artist in res:
+                # Keep only the fields analyse_artists reads. A full album
+                # carries every edition, its media and links, so holding the
+                # raw responses for a large library takes gigabytes.
                 releases = self.get(f"/album?artistId={artist["id"]}")
+                artist["releases"] = [self._slim_release(r) for r in releases]
+                del releases
                 track_files = self.get(f"/trackfile?artistId={artist["id"]}")
-                artist["releases"] = releases
-                artist["trackFiles"] = track_files
+                artist["trackFiles"] = [self._slim_track_file(f) for f in track_files]
+                del track_files
             UP.labels(self.alias, 'lidarr').set(1)
             lidarr_metrics.LAST_SCRAPE.labels(self.alias).set(end_time)
             lidarr_metrics.SCRAPE_DURATION.labels(self.alias).set(end_time - initial_time)
         return res
+
+    @staticmethod
+    def _slim_release(release):
+        """Reduce an album to the fields used for the metrics"""
+        stats = release.get("statistics")
+        return {
+            "title": release.get("title"),
+            "albumType": release.get("albumType"),
+            "monitored": release.get("monitored", False),
+            "statistics": (None if stats is None
+                           else {"percentOfTracks": stats.get("percentOfTracks")}),
+        }
+
+    @staticmethod
+    def _slim_track_file(track_file):
+        """Reduce a track file to its quality name"""
+        name = track_file.get("quality", {}).get("quality", {}).get("name")
+        return {"quality": {"quality": {"name": name}}}
 
     # pylint: disable=too-many-locals, too-many-statements, too-many-branches
     def analyse_artists(self, artists):
