@@ -18,9 +18,10 @@ def check_health(health, res):
             status_match = re.search(r"Indexers (\w+)", message)
             status = status_match.group(1) if status_match else None
 
-            # Extract the word(s) after the colon
+            # Extract the word(s) after the colon. "All indexers are unavailable ..." has no list:
+            # those indexers already carry their status from /indexerstatus.
             indexer_match = re.search(r": (.+)", message)
-            indexers = indexer_match.group(1).split(', ') if indexer_match else None
+            indexers = indexer_match.group(1).split(', ') if indexer_match else []
             for indexer in res:
                 if indexer['name'] in indexers:
                     indexer['status'] = status
